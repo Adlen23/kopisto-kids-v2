@@ -22,6 +22,7 @@ interface Game {
 }
 
 const games: Game[] = [
+  // Math Category - Sky Blue Theme
   {
     id: 1,
     title: 'Kopisto Runner',
@@ -34,11 +35,67 @@ const games: Game[] = [
     players: 'Solo',
     href: '/play/math-runner',
     playable: true,
-    tag: 'New',
+    tag: 'Popular',
     coverImage: '/math-adventure.jpeg',
   },
   {
     id: 2,
+    title: 'Math Quiz Challenge',
+    description: 'Test your math skills! Answer addition, subtraction and multiplication questions!',
+    icon: '🧮',
+    color: 'from-sky-500 to-sky-600',
+    gradient: 'from-sky-50 to-sky-50',
+    category: 'Math',
+    difficulty: 'Medium',
+    players: 'Solo',
+    href: '/play/math-quiz',
+    playable: true,
+    tag: 'New',
+  },
+  {
+    id: 3,
+    title: 'Number Order',
+    description: 'Tap the numbers in ascending order! A fun way to learn number sequences!',
+    icon: '🔢',
+    color: 'from-sky-500 to-sky-600',
+    gradient: 'from-sky-50 to-sky-50',
+    category: 'Math',
+    difficulty: 'Easy',
+    players: 'Solo',
+    href: '/play/number-order',
+    playable: true,
+    tag: 'New',
+  },
+  {
+    id: 4,
+    title: 'Math Balloon Pop',
+    description: 'Pop the balloon with the correct answer! Solve equations and pop balloons!',
+    icon: '🎈',
+    color: 'from-sky-500 to-sky-600',
+    gradient: 'from-sky-50 to-sky-50',
+    category: 'Math',
+    difficulty: 'Easy',
+    players: 'Solo',
+    href: '/play/math-balloon',
+    playable: true,
+    tag: 'New',
+  },
+  {
+    id: 5,
+    title: 'Count with Kopisto',
+    description: 'Learn numbers and counting from 1 to 20 in a fun way! How many fruits do you see?',
+    icon: '🔢',
+    color: 'from-sky-500 to-sky-600',
+    gradient: 'from-sky-50 to-sky-50',
+    category: 'Math',
+    difficulty: 'Easy',
+    players: 'Solo',
+    href: '/play/counting',
+    playable: true,
+  },
+  // Language Category - Yellow/Amber Theme
+  {
+    id: 6,
     title: 'Letter Adventure',
     description: 'Jump and collect Arabic letters in the correct order! A fun alphabet platformer!',
     icon: '📖',
@@ -49,96 +106,155 @@ const games: Game[] = [
     players: 'Solo',
     href: '/play/letter-adventure',
     playable: true,
-    tag: 'New',
+    tag: 'Popular',
     coverImage: '/word-puzzles.jpeg',
   },
   {
-    id: 3,
-    title: 'Count with Kopisto',
-    description: 'Learn numbers and counting from 1 to 20 in a fun way! How many fruits do you see?',
-    icon: '🔢',
-    color: 'from-teal-500 to-teal-600',
-    gradient: 'from-teal-50 to-teal-50',
-    category: 'Math',
-    difficulty: 'Easy',
+    id: 7,
+    title: 'Word Spelling',
+    description: 'Drag and drop letters to spell words! Learn vocabulary with fun images!',
+    icon: '✏️',
+    color: 'from-amber-500 to-orange-600',
+    gradient: 'from-amber-50 to-orange-50',
+    category: 'Language',
+    difficulty: 'Medium',
     players: 'Solo',
-    href: '/play/counting',
+    href: '/play/word-spelling',
     playable: true,
+    tag: 'New',
   },
   {
-    id: 4,
+    id: 8,
+    title: 'Arabic Alphabet',
+    description: 'Learn Arabic letters one by one with pronunciation! Quiz mode to test yourself!',
+    icon: '📝',
+    color: 'from-amber-500 to-orange-600',
+    gradient: 'from-amber-50 to-orange-50',
+    category: 'Language',
+    difficulty: 'Easy',
+    players: 'Solo',
+    href: '/play/arabic-alphabet',
+    playable: true,
+    tag: 'New',
+  },
+  {
+    id: 9,
+    title: 'Word-Picture Match',
+    description: 'Match pictures to their words! A bilingual memory game in Arabic and English!',
+    icon: '🃏',
+    color: 'from-amber-500 to-orange-600',
+    gradient: 'from-amber-50 to-orange-50',
+    category: 'Language',
+    difficulty: 'Easy',
+    players: 'Solo',
+    href: '/play/word-match',
+    playable: true,
+    tag: 'New',
+  },
+  // Science Category - Green/Teal Theme
+  {
+    id: 10,
+    title: 'Animal Sounds',
+    description: 'Listen to animal sounds and pick the right animal! Fun facts included!',
+    icon: '🦁',
+    color: 'from-emerald-500 to-teal-600',
+    gradient: 'from-emerald-50 to-teal-50',
+    category: 'Science',
+    difficulty: 'Easy',
+    players: 'Solo',
+    href: '/play/animal-sounds',
+    playable: true,
+    tag: 'New',
+    coverImage: '/science-explorer.jpeg',
+  },
+  {
+    id: 11,
+    title: 'Solar System Explorer',
+    description: 'Discover planets and learn amazing facts! Explore the solar system with Kopisto!',
+    icon: '🪐',
+    color: 'from-emerald-500 to-teal-600',
+    gradient: 'from-emerald-50 to-teal-50',
+    category: 'Science',
+    difficulty: 'Medium',
+    players: 'Solo',
+    href: '/play/solar-system',
+    playable: true,
+    tag: 'New',
+  },
+  {
+    id: 12,
+    title: 'Color Mixing Lab',
+    description: 'Mix colors to create new ones! Learn color theory in Kopisto\'s science lab!',
+    icon: '🧪',
+    color: 'from-emerald-500 to-teal-600',
+    gradient: 'from-emerald-50 to-teal-50',
+    category: 'Science',
+    difficulty: 'Easy',
+    players: 'Solo',
+    href: '/play/color-mix',
+    playable: true,
+    tag: 'New',
+  },
+  // Art/Creativity Category - Orange/Pink Theme
+  {
+    id: 13,
     title: 'Kopisto Memory',
     description: 'Test your memory! Flip the cards and find matching pairs!',
     icon: '🧠',
     color: 'from-orange-500 to-orange-600',
     gradient: 'from-orange-50 to-orange-50',
-    category: 'Memory',
+    category: 'Art',
     difficulty: 'Medium',
     players: 'Duo',
     href: '/play/memory',
     playable: true,
   },
   {
-    id: 5,
-    title: 'Animal World',
-    description: 'Discover animals, their sounds and habitats on a unique safari journey!',
-    icon: '🦁',
-    color: 'from-emerald-500 to-teal-600',
-    gradient: 'from-emerald-50 to-teal-50',
-    category: 'Science',
-    difficulty: 'Medium',
-    players: 'Solo',
-    href: '#',
-    playable: false,
-    tag: 'Coming',
-    coverImage: '/science-explorer.jpeg',
-  },
-  {
-    id: 6,
-    title: 'Rainbow Colors',
-    description: 'Learn colors and mix them to discover new ones in the magical art workshop!',
+    id: 14,
+    title: 'Drawing Canvas',
+    description: 'Draw and create art with colors and brushes! Trace templates and express yourself!',
     icon: '🎨',
     color: 'from-pink-500 to-rose-600',
     gradient: 'from-pink-50 to-rose-50',
     category: 'Art',
     difficulty: 'Easy',
     players: 'Solo',
-    href: '#',
-    playable: false,
-    tag: 'Coming',
+    href: '/play/drawing',
+    playable: true,
+    tag: 'New',
     coverImage: '/art-creativity.jpeg',
   },
   {
-    id: 7,
-    title: 'Shape Puzzle',
-    description: 'Assemble geometric shapes to solve puzzles and build Kopisto\'s beautiful world!',
+    id: 15,
+    title: 'Pattern Game',
+    description: 'What comes next in the pattern? Train your brain with fun sequences!',
     icon: '🧩',
-    color: 'from-yellow-500 to-amber-600',
-    gradient: 'from-yellow-50 to-amber-50',
-    category: 'Geometry',
+    color: 'from-orange-500 to-amber-600',
+    gradient: 'from-orange-50 to-amber-50',
+    category: 'Art',
     difficulty: 'Medium',
     players: 'Solo',
-    href: '#',
-    playable: false,
-    tag: 'Coming',
+    href: '/play/pattern-game',
+    playable: true,
+    tag: 'New',
   },
   {
-    id: 8,
-    title: 'Star Music',
-    description: 'Play beautiful melodies and learn rhythm with Kopisto at the star concert!',
-    icon: '🎵',
+    id: 16,
+    title: 'Music Piano',
+    description: 'Play beautiful melodies on a colorful piano! Follow along or create your own music!',
+    icon: '🎹',
     color: 'from-violet-500 to-purple-600',
     gradient: 'from-violet-50 to-purple-50',
-    category: 'Music',
+    category: 'Art',
     difficulty: 'Easy',
     players: 'Solo',
-    href: '#',
-    playable: false,
-    tag: 'Coming',
+    href: '/play/music-piano',
+    playable: true,
+    tag: 'New',
   },
 ]
 
-const categories = ['All', 'Math', 'Language', 'Science', 'Art', 'Geometry', 'Memory', 'Music']
+const categories = ['All', 'Math', 'Language', 'Science', 'Art']
 
 export default function GamesSection() {
   const [activeCategory, setActiveCategory] = useState('All')
@@ -193,7 +309,7 @@ export default function GamesSection() {
               whileTap={{ scale: 0.95 }}
               onClick={() => setActiveCategory(cat)}
             >
-              {cat}
+              {cat === 'Math' && '🧮 '}{cat === 'Language' && '📝 '}{cat === 'Science' && '🔬 '}{cat === 'Art' && '🎨 '}{cat}
             </motion.button>
           ))}
         </motion.div>
@@ -207,7 +323,7 @@ export default function GamesSection() {
               initial={{ opacity: 0, y: 30, scale: 0.9 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
+              transition={{ duration: 0.4, delay: index * 0.05 }}
               whileHover={{
                 borderColor: '#7dd3fc',
                 boxShadow: '0 20px 40px rgba(14, 165, 233, 0.15)',
@@ -238,7 +354,9 @@ export default function GamesSection() {
                   )}
                   {game.tag && (
                     <div className={`absolute top-2 left-2 px-2 py-0.5 rounded-lg text-xs font-bold z-10 ${
-                      game.tag === 'Coming' ? 'bg-gray-200 text-gray-600' : 'bg-orange-400 text-white'
+                      game.tag === 'Coming' ? 'bg-gray-200 text-gray-600' :
+                      game.tag === 'Popular' ? 'bg-rose-400 text-white' :
+                      'bg-orange-400 text-white'
                     }`}>
                       {game.tag}
                     </div>
@@ -272,6 +390,9 @@ export default function GamesSection() {
                       </span>
                       <span className="text-xs px-2 py-1 rounded-lg bg-sky-100 text-sky-700 font-medium">
                         {game.players}
+                      </span>
+                      <span className="text-xs px-2 py-1 rounded-lg bg-orange-100 text-orange-700 font-medium">
+                        {game.category}
                       </span>
                     </div>
                     <div className={`w-8 h-8 rounded-full bg-gradient-to-r ${game.color} text-white flex items-center justify-center text-sm shadow-md ${
