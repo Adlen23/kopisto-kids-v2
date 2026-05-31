@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useState, useCallback, ReactNode, useEffect } from 'react'
+import { createContext, useContext, useState, useCallback, ReactNode, useEffect, useRef } from 'react'
 import { Locale, translations } from '@/lib/i18n'
 
 interface LanguageContextType {
@@ -13,29 +13,36 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>('ar')
-  const [mounted, setMounted] = useState(false)
-
-  // Load saved locale from localStorage on mount
-  useEffect(() => {
+function getInitialLocale(): Locale {
+  if (typeof window !== 'undefined') {
     const saved = localStorage.getItem('kobisto-locale') as Locale | null
     if (saved === 'ar' || saved === 'en') {
-      setLocaleState(saved)
+      return saved
     }
-    setMounted(true)
+  }
+  return 'ar'
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [locale, setLocaleState] = useState<Locale>(getInitialLocale)
+  const initialized = useRef(false)
+
+  // Sync DOM attributes when locale changes
+  useEffect(() => {
+    const dir = locale === 'ar' ? 'rtl' : 'ltr'
+    document.documentElement.lang = locale
+    document.documentElement.dir = dir
+  }, [locale])
+
+  // Mark as initialized after first render
+  useEffect(() => {
+    initialized.current = true
   }, [])
 
   const setLocale = useCallback((newLocale: Locale) => {
     setLocaleState(newLocale)
     localStorage.setItem('kobisto-locale', newLocale)
   }, [])
-
-  useEffect(() => {
-    const dir = locale === 'ar' ? 'rtl' : 'ltr'
-    document.documentElement.lang = locale
-    document.documentElement.dir = dir
-  }, [locale])
 
   const t = translations[locale]
   const dir = locale === 'ar' ? 'rtl' as const : 'ltr' as const
