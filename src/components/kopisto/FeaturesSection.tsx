@@ -1,8 +1,9 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useState } from 'react'
 import { useLanguage } from '@/context/LanguageContext'
 
 interface GameItem {
@@ -73,6 +74,7 @@ const categories: CategoryData[] = [
 
 export default function FeaturesSection() {
   const { t, isAr } = useLanguage()
+  const [expandedCategory, setExpandedCategory] = useState<string | null>(null)
 
   const difficultyColors = {
     easy: 'bg-green-100 text-green-700',
@@ -98,12 +100,16 @@ export default function FeaturesSection() {
     art: 'bg-orange-50',
   }
 
+  const handleCardClick = (key: string) => {
+    setExpandedCategory(prev => prev === key ? null : key)
+  }
+
   return (
-    <section className="py-16 md:py-20 bg-gradient-to-b from-white to-sky-50/30 relative">
+    <section className="py-16 md:py-20 bg-white relative">
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header */}
         <motion.div
-          className="text-center mb-14"
+          className="text-center mb-12"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -123,107 +129,133 @@ export default function FeaturesSection() {
           </p>
         </motion.div>
 
-        {/* Categories with Games Inside */}
-        <div className="space-y-10">
-          {categories.map((category, catIndex) => {
+        {/* 4 Square Cards with Cover Images */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+          {categories.map((category, index) => {
             const cardText = t.cards[category.key]
-            return (
-              <motion.div
-                key={category.key}
-                className={`rounded-3xl overflow-hidden shadow-xl border border-white/50 ${categoryLightBg[category.key]}`}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: catIndex * 0.1 }}
-              >
-                {/* Category Header with Cover Image */}
-                <div className="relative h-48 md:h-56 overflow-hidden">
-                  <Image
-                    src={category.coverImage}
-                    alt={cardText.title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                  {/* Gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
+            const isExpanded = expandedCategory === category.key
 
-                  {/* Category Title & Description */}
-                  <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6 text-white z-10">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-12 h-12 bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center">
-                        <span className="text-white font-bold text-lg">{category.topIcon}</span>
-                      </div>
-                      <h3 className="font-bold text-2xl md:text-3xl drop-shadow-lg">{cardText.title}</h3>
-                    </div>
-                    <p className="text-white/90 text-sm md:text-base drop-shadow-md">{cardText.description}</p>
+            return (
+              <div key={category.key} className="lg:col-span-1 col-span-2">
+                {/* Category Card - Clickable */}
+                <motion.div
+                  className="relative rounded-3xl overflow-hidden cursor-pointer group shadow-lg hover:shadow-2xl transition-shadow duration-300 h-[220px] md:h-[280px]"
+                  initial={{ opacity: 0, y: 40, scale: 0.9 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                  whileHover={{ y: -6, scale: 1.02 }}
+                  onClick={() => handleCardClick(category.key)}
+                >
+                  {/* Cover Image */}
+                  <div className="absolute inset-0">
+                    <Image
+                      src={category.coverImage}
+                      alt={cardText.title}
+                      fill
+                      className="object-cover group-hover:scale-110 transition-transform duration-500"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                  </div>
+
+                  {/* Gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+
+                  {/* Top Icon Badge */}
+                  <div className="absolute top-3 right-3 w-11 h-11 bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center z-10">
+                    <span className="text-white font-bold text-base">{category.topIcon}</span>
                   </div>
 
                   {/* Games count badge */}
-                  <div className="absolute top-4 left-4 bg-white/25 backdrop-blur-sm px-3 py-1.5 rounded-full z-10">
-                    <span className="text-white font-bold text-sm">
+                  <div className="absolute top-3 left-3 bg-white/25 backdrop-blur-sm px-2.5 py-1 rounded-full z-10">
+                    <span className="text-white font-bold text-xs">
                       {category.games.length} {isAr ? 'ألعاب' : 'Games'}
                     </span>
                   </div>
-                </div>
 
-                {/* Games Grid Inside Category */}
-                <div className="p-4 md:p-6">
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
-                    {category.games.map((game, gameIndex) => (
-                      <Link key={game.id} href={game.href}>
-                        <motion.div
-                          className="bg-white rounded-2xl border border-gray-100 overflow-hidden cursor-pointer group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 h-full"
-                          initial={{ opacity: 0, y: 20 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.3, delay: gameIndex * 0.05 }}
+                  {/* Card Content */}
+                  <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5 text-white z-10">
+                    <h3 className="font-bold text-lg md:text-xl mb-1 drop-shadow-md">{cardText.title}</h3>
+                    <p className="text-white/85 text-xs md:text-sm leading-relaxed mb-2.5 drop-shadow-sm line-clamp-2">{cardText.description}</p>
+                    <div className="flex items-center gap-2">
+                      <span className="bg-white/25 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold hover:bg-white/40 transition-colors flex items-center gap-1">
+                        {isExpanded
+                          ? (isAr ? 'إغلاق' : 'Close')
+                          : (isAr ? 'ابدأ الآن' : 'Start Now')
+                        }
+                        <motion.span
+                          animate={{ rotate: isExpanded ? 180 : 0 }}
+                          transition={{ duration: 0.3 }}
                         >
-                          {/* Game Icon Area */}
-                          <div className={`relative bg-gradient-to-br ${categoryGradients[category.key]} p-3 flex items-center justify-center`}>
-                            <motion.span
-                              className="text-3xl md:text-4xl"
-                              whileHover={{ scale: 1.2, rotate: [0, -10, 10, 0] }}
-                              transition={{ duration: 0.3 }}
-                            >
-                              {game.icon}
-                            </motion.span>
-                            {/* Tag badge */}
-                            {game.tag && (
-                              <div className={`absolute top-1 ${isAr ? 'left-1' : 'right-1'} px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
-                                game.tag === 'Popular' ? 'bg-rose-400 text-white' :
-                                game.tag === 'New' ? 'bg-white text-sky-600' :
-                                'bg-gray-200 text-gray-600'
-                              }`}>
-                                {game.tag === 'Popular' ? (isAr ? 'شائع' : 'Popular') :
-                                 game.tag === 'New' ? (isAr ? 'جديد' : 'New') : game.tag}
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Game Info */}
-                          <div className="p-2.5 md:p-3">
-                            <h4 className="font-bold text-sky-900 text-xs md:text-sm leading-tight mb-1 line-clamp-1">
-                              {isAr ? game.titleAr : game.titleEn}
-                            </h4>
-                            <p className="text-sky-600/60 text-[10px] md:text-xs leading-tight mb-2 line-clamp-2">
-                              {isAr ? game.descAr : game.descEn}
-                            </p>
-                            <div className="flex items-center gap-1.5">
-                              <span className={`text-[9px] md:text-[10px] px-1.5 py-0.5 rounded-md font-medium ${difficultyColors[game.difficulty]}`}>
-                                {difficultyLabels[game.difficulty]}
-                              </span>
-                              <span className={`w-5 h-5 md:w-6 md:h-6 rounded-full bg-gradient-to-r ${categoryGradients[category.key]} text-white flex items-center justify-center text-[9px] md:text-[10px] shadow-sm`}>
-                                ▶
-                              </span>
-                            </div>
-                          </div>
-                        </motion.div>
-                      </Link>
-                    ))}
+                          ▾
+                        </motion.span>
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
+                </motion.div>
+
+                {/* Expanded Games Panel */}
+                <AnimatePresence>
+                  {isExpanded && (
+                    <motion.div
+                      className={`rounded-2xl mt-3 p-4 ${categoryLightBg[category.key]} border border-white/60 shadow-lg`}
+                      initial={{ opacity: 0, height: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, height: 'auto', scale: 1 }}
+                      exit={{ opacity: 0, height: 0, scale: 0.95 }}
+                      transition={{ duration: 0.35, ease: 'easeInOut' }}
+                    >
+                      {/* Games list */}
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 md:gap-3">
+                        {category.games.map((game, gameIndex) => (
+                          <Link key={game.id} href={game.href}>
+                            <motion.div
+                              className="bg-white rounded-xl border border-gray-100 overflow-hidden cursor-pointer group hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
+                              initial={{ opacity: 0, y: 15 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.25, delay: gameIndex * 0.05 }}
+                            >
+                              {/* Game Icon Row */}
+                              <div className={`bg-gradient-to-br ${categoryGradients[category.key]} px-3 py-2.5 flex items-center gap-2`}>
+                                <span className="text-xl">{game.icon}</span>
+                                <div className="flex-1 min-w-0">
+                                  <h4 className="font-bold text-white text-[11px] md:text-xs leading-tight truncate">
+                                    {isAr ? game.titleAr : game.titleEn}
+                                  </h4>
+                                </div>
+                                {game.tag && (
+                                  <span className={`shrink-0 px-1.5 py-0.5 rounded text-[8px] md:text-[9px] font-bold ${
+                                    game.tag === 'Popular' ? 'bg-rose-400 text-white' :
+                                    game.tag === 'New' ? 'bg-white/90 text-sky-600' :
+                                    'bg-gray-200 text-gray-600'
+                                  }`}>
+                                    {game.tag === 'Popular' ? (isAr ? 'شائع' : 'Hot') :
+                                     game.tag === 'New' ? (isAr ? 'جديد' : 'New') : game.tag}
+                                  </span>
+                                )}
+                              </div>
+
+                              {/* Game Desc & Difficulty */}
+                              <div className="px-2.5 py-2">
+                                <p className="text-sky-600/60 text-[9px] md:text-[10px] leading-tight mb-1.5 line-clamp-2">
+                                  {isAr ? game.descAr : game.descEn}
+                                </p>
+                                <div className="flex items-center justify-between">
+                                  <span className={`text-[8px] md:text-[9px] px-1.5 py-0.5 rounded font-medium ${difficultyColors[game.difficulty]}`}>
+                                    {difficultyLabels[game.difficulty]}
+                                  </span>
+                                  <span className={`w-5 h-5 rounded-full bg-gradient-to-r ${categoryGradients[category.key]} text-white flex items-center justify-center text-[8px] shadow-sm`}>
+                                    ▶
+                                  </span>
+                                </div>
+                              </div>
+                            </motion.div>
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             )
           })}
         </div>
