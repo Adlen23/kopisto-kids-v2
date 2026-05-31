@@ -74,7 +74,7 @@ const categories: CategoryData[] = [
 
 export default function FeaturesSection() {
   const { t, isAr } = useLanguage()
-  const [expandedCategory, setExpandedCategory] = useState<string | null>(null)
+  const [activeCategory, setActiveCategory] = useState<CategoryData | null>(null)
 
   const difficultyColors = {
     easy: 'bg-green-100 text-green-700',
@@ -91,17 +91,6 @@ export default function FeaturesSection() {
     words: 'from-amber-500 to-orange-500',
     science: 'from-emerald-500 to-teal-600',
     art: 'from-orange-500 to-rose-500',
-  }
-
-  const categoryLightBg = {
-    math: 'bg-sky-50',
-    words: 'bg-amber-50',
-    science: 'bg-emerald-50',
-    art: 'bg-orange-50',
-  }
-
-  const handleCardClick = (key: string) => {
-    setExpandedCategory(prev => prev === key ? null : key)
   }
 
   return (
@@ -133,133 +122,183 @@ export default function FeaturesSection() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {categories.map((category, index) => {
             const cardText = t.cards[category.key]
-            const isExpanded = expandedCategory === category.key
-
             return (
-              <div key={category.key} className="lg:col-span-1 col-span-2">
-                {/* Category Card - Clickable */}
-                <motion.div
-                  className="relative rounded-3xl overflow-hidden cursor-pointer group shadow-lg hover:shadow-2xl transition-shadow duration-300 h-[220px] md:h-[280px]"
-                  initial={{ opacity: 0, y: 40, scale: 0.9 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  whileHover={{ y: -6, scale: 1.02 }}
-                  onClick={() => handleCardClick(category.key)}
-                >
-                  {/* Cover Image */}
-                  <div className="absolute inset-0">
-                    <Image
-                      src={category.coverImage}
-                      alt={cardText.title}
-                      fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-500"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    />
-                  </div>
+              <motion.div
+                key={category.key}
+                className="relative rounded-3xl overflow-hidden cursor-pointer group shadow-lg hover:shadow-2xl transition-shadow duration-300 h-[220px] md:h-[300px]"
+                initial={{ opacity: 0, y: 40, scale: 0.9 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.1 }}
+                whileHover={{ y: -8, scale: 1.03 }}
+                onClick={() => setActiveCategory(category)}
+              >
+                {/* Cover Image */}
+                <div className="absolute inset-0">
+                  <Image
+                    src={category.coverImage}
+                    alt={cardText.title}
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-500"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  />
+                </div>
 
-                  {/* Gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
 
-                  {/* Top Icon Badge */}
-                  <div className="absolute top-3 right-3 w-11 h-11 bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center z-10">
-                    <span className="text-white font-bold text-base">{category.topIcon}</span>
-                  </div>
+                {/* Top Icon Badge */}
+                <div className="absolute top-3 right-3 w-11 h-11 bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center z-10">
+                  <span className="text-white font-bold text-base">{category.topIcon}</span>
+                </div>
 
-                  {/* Games count badge */}
-                  <div className="absolute top-3 left-3 bg-white/25 backdrop-blur-sm px-2.5 py-1 rounded-full z-10">
-                    <span className="text-white font-bold text-xs">
-                      {category.games.length} {isAr ? 'ألعاب' : 'Games'}
-                    </span>
-                  </div>
+                {/* Games count badge */}
+                <div className="absolute top-3 left-3 bg-white/25 backdrop-blur-sm px-2.5 py-1 rounded-full z-10">
+                  <span className="text-white font-bold text-xs">
+                    {category.games.length} {isAr ? 'ألعاب' : 'Games'}
+                  </span>
+                </div>
 
-                  {/* Card Content */}
-                  <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5 text-white z-10">
-                    <h3 className="font-bold text-lg md:text-xl mb-1 drop-shadow-md">{cardText.title}</h3>
-                    <p className="text-white/85 text-xs md:text-sm leading-relaxed mb-2.5 drop-shadow-sm line-clamp-2">{cardText.description}</p>
-                    <div className="flex items-center gap-2">
-                      <span className="bg-white/25 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold hover:bg-white/40 transition-colors flex items-center gap-1">
-                        {isExpanded
-                          ? (isAr ? 'إغلاق' : 'Close')
-                          : (isAr ? 'ابدأ الآن' : 'Start Now')
-                        }
-                        <motion.span
-                          animate={{ rotate: isExpanded ? 180 : 0 }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          ▾
-                        </motion.span>
-                      </span>
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* Expanded Games Panel */}
-                <AnimatePresence>
-                  {isExpanded && (
-                    <motion.div
-                      className={`rounded-2xl mt-3 p-4 ${categoryLightBg[category.key]} border border-white/60 shadow-lg`}
-                      initial={{ opacity: 0, height: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, height: 'auto', scale: 1 }}
-                      exit={{ opacity: 0, height: 0, scale: 0.95 }}
-                      transition={{ duration: 0.35, ease: 'easeInOut' }}
-                    >
-                      {/* Games list */}
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 md:gap-3">
-                        {category.games.map((game, gameIndex) => (
-                          <Link key={game.id} href={game.href}>
-                            <motion.div
-                              className="bg-white rounded-xl border border-gray-100 overflow-hidden cursor-pointer group hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
-                              initial={{ opacity: 0, y: 15 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ duration: 0.25, delay: gameIndex * 0.05 }}
-                            >
-                              {/* Game Icon Row */}
-                              <div className={`bg-gradient-to-br ${categoryGradients[category.key]} px-3 py-2.5 flex items-center gap-2`}>
-                                <span className="text-xl">{game.icon}</span>
-                                <div className="flex-1 min-w-0">
-                                  <h4 className="font-bold text-white text-[11px] md:text-xs leading-tight truncate">
-                                    {isAr ? game.titleAr : game.titleEn}
-                                  </h4>
-                                </div>
-                                {game.tag && (
-                                  <span className={`shrink-0 px-1.5 py-0.5 rounded text-[8px] md:text-[9px] font-bold ${
-                                    game.tag === 'Popular' ? 'bg-rose-400 text-white' :
-                                    game.tag === 'New' ? 'bg-white/90 text-sky-600' :
-                                    'bg-gray-200 text-gray-600'
-                                  }`}>
-                                    {game.tag === 'Popular' ? (isAr ? 'شائع' : 'Hot') :
-                                     game.tag === 'New' ? (isAr ? 'جديد' : 'New') : game.tag}
-                                  </span>
-                                )}
-                              </div>
-
-                              {/* Game Desc & Difficulty */}
-                              <div className="px-2.5 py-2">
-                                <p className="text-sky-600/60 text-[9px] md:text-[10px] leading-tight mb-1.5 line-clamp-2">
-                                  {isAr ? game.descAr : game.descEn}
-                                </p>
-                                <div className="flex items-center justify-between">
-                                  <span className={`text-[8px] md:text-[9px] px-1.5 py-0.5 rounded font-medium ${difficultyColors[game.difficulty]}`}>
-                                    {difficultyLabels[game.difficulty]}
-                                  </span>
-                                  <span className={`w-5 h-5 rounded-full bg-gradient-to-r ${categoryGradients[category.key]} text-white flex items-center justify-center text-[8px] shadow-sm`}>
-                                    ▶
-                                  </span>
-                                </div>
-                              </div>
-                            </motion.div>
-                          </Link>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                {/* Card Content */}
+                <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5 text-white z-10">
+                  <h3 className="font-bold text-lg md:text-xl mb-1 drop-shadow-md">{cardText.title}</h3>
+                  <p className="text-white/85 text-xs md:text-sm leading-relaxed mb-2.5 drop-shadow-sm line-clamp-2">{cardText.description}</p>
+                  <span className="bg-white/25 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold hover:bg-white/40 transition-colors">
+                    {isAr ? 'ابدأ الآن' : 'Start Now'} →
+                  </span>
+                </div>
+              </motion.div>
             )
           })}
         </div>
       </div>
+
+      {/* Games Modal */}
+      <AnimatePresence>
+        {activeCategory && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            {/* Backdrop */}
+            <motion.div
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setActiveCategory(null)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            />
+
+            {/* Modal Content */}
+            <motion.div
+              className="relative w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-3xl bg-white shadow-2xl z-10"
+              initial={{ opacity: 0, scale: 0.85, y: 40 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.85, y: 40 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+            >
+              {/* Modal Header with Cover Image */}
+              <div className="relative h-40 md:h-48 overflow-hidden rounded-t-3xl">
+                <Image
+                  src={activeCategory.coverImage}
+                  alt={t.cards[activeCategory.key].title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
+
+                {/* Close button */}
+                <button
+                  className="absolute top-3 right-3 w-10 h-10 bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center z-20 hover:bg-white/40 transition-colors"
+                  onClick={() => setActiveCategory(null)}
+                >
+                  <span className="text-white text-xl font-bold">✕</span>
+                </button>
+
+                {/* Category title */}
+                <div className="absolute bottom-0 left-0 right-0 p-5 text-white z-10">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold text-lg">{activeCategory.topIcon}</span>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-2xl md:text-3xl drop-shadow-lg">
+                        {t.cards[activeCategory.key].title}
+                      </h3>
+                      <p className="text-white/85 text-sm drop-shadow-md">
+                        {activeCategory.games.length} {isAr ? 'ألعاب متاحة' : 'Games Available'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Games Grid - Square Cards */}
+              <div className="p-4 md:p-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
+                  {activeCategory.games.map((game, gameIndex) => (
+                    <Link key={game.id} href={game.href} onClick={() => setActiveCategory(null)}>
+                      <motion.div
+                        className="bg-white rounded-2xl border-2 border-gray-100 overflow-hidden cursor-pointer group hover:shadow-xl hover:border-sky-200 transition-all duration-300 hover:-translate-y-1"
+                        initial={{ opacity: 0, y: 20, scale: 0.9 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ duration: 0.3, delay: gameIndex * 0.06 }}
+                      >
+                        {/* Game Icon - Square */}
+                        <div className={`relative bg-gradient-to-br ${categoryGradients[activeCategory.key]} aspect-square flex items-center justify-center`}>
+                          <motion.span
+                            className="text-4xl md:text-5xl"
+                            whileHover={{ scale: 1.15, rotate: [0, -10, 10, 0] }}
+                            transition={{ duration: 0.3 }}
+                          >
+                            {game.icon}
+                          </motion.span>
+
+                          {/* Tag */}
+                          {game.tag && (
+                            <div className={`absolute top-2 ${isAr ? 'left-2' : 'right-2'} px-2 py-0.5 rounded-lg text-[10px] font-bold ${
+                              game.tag === 'Popular' ? 'bg-rose-400 text-white' :
+                              game.tag === 'New' ? 'bg-white text-sky-600' :
+                              'bg-gray-200 text-gray-600'
+                            }`}>
+                              {game.tag === 'Popular' ? (isAr ? 'شائع' : 'Popular') :
+                               game.tag === 'New' ? (isAr ? 'جديد' : 'New') : game.tag}
+                            </div>
+                          )}
+
+                          {/* Play button overlay on hover */}
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
+                            <span className="w-10 h-10 bg-white/90 rounded-full flex items-center justify-center text-lg shadow-lg opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-300">
+                              ▶
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Game Info */}
+                        <div className="p-2.5 md:p-3">
+                          <h4 className="font-bold text-sky-900 text-xs md:text-sm leading-tight mb-1 truncate">
+                            {isAr ? game.titleAr : game.titleEn}
+                          </h4>
+                          <p className="text-sky-600/60 text-[10px] md:text-xs leading-tight mb-2 line-clamp-2">
+                            {isAr ? game.descAr : game.descEn}
+                          </p>
+                          <span className={`text-[9px] md:text-[10px] px-1.5 py-0.5 rounded-md font-medium ${difficultyColors[game.difficulty]}`}>
+                            {difficultyLabels[game.difficulty]}
+                          </span>
+                        </div>
+                      </motion.div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }
