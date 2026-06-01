@@ -145,7 +145,7 @@ export const translations = {
     parentCorner: {
       title: 'ركن',
       titleHighlight: 'الآباء',
-      subtitle: 'أدوات متقدمة لمتابعة وتطوير مهارات طفلك مع كوبيستو',
+      subtitle: 'حيث يظهر الذكاء الاصطناعي قيمته الحقيقية — تابع التقدم، أنشئ القصص، واحفظ الذكريات',
       // Tabs
       tabs: {
         progress: 'تقدم الطفل',
@@ -166,6 +166,8 @@ export const translations = {
         skillsLearned: 'مهارات متعلمة',
         readingLevel: 'مستوى القراءة',
         mathLevel: 'مستوى الرياضيات',
+        scienceLevel: 'مستوى العلوم',
+        artLevel: 'مستوى الفنون',
         storiesRead: 'قصص مقروءة',
         newWords: 'كلمة جديدة',
         tasksThisWeek: 'أكمل مهمة هذا الأسبوع',
@@ -174,6 +176,8 @@ export const translations = {
         advanced: 'متقدم',
         intermediate: 'متوسط',
         beginner: 'مبتدئ',
+        recentActivity: 'النشاط الأخير',
+        level: 'المستوى',
       },
       // Story Creator
       storyCreator: {
@@ -190,6 +194,11 @@ export const translations = {
         downloadPdf: 'تحميل PDF',
         storyResult: 'قصتك المخصصة',
         errorGenerate: 'حدث خطأ في إنشاء القصة. حاول مرة أخرى.',
+        storyType: 'نوع القصة',
+        adventureStory: 'قصة مغامرة',
+        bedtimeStory: 'قصة قبل النوم',
+        educationalStory: 'قصة تعليمية',
+        storyHistory: 'القصص السابقة',
       },
       // Videos
       videos: {
@@ -460,7 +469,7 @@ export const translations = {
     parentCorner: {
       title: 'Parent',
       titleHighlight: 'Corner',
-      subtitle: 'Advanced tools to track and develop your child\'s skills with Kopisto',
+      subtitle: 'Where AI and subscriptions show their real value — track progress, create stories, and preserve memories',
       // Tabs
       tabs: {
         progress: 'Child Progress',
@@ -481,6 +490,8 @@ export const translations = {
         skillsLearned: 'Skills Learned',
         readingLevel: 'Reading Level',
         mathLevel: 'Math Level',
+        scienceLevel: 'Science Level',
+        artLevel: 'Art Level',
         storiesRead: 'Stories Read',
         newWords: 'new words',
         tasksThisWeek: 'completed tasks this week',
@@ -489,11 +500,13 @@ export const translations = {
         advanced: 'Advanced',
         intermediate: 'Intermediate',
         beginner: 'Beginner',
+        recentActivity: 'Recent Activity',
+        level: 'Level',
       },
       // Story Creator
       storyCreator: {
         title: 'AI Story Creator',
-        subtitle: 'Create a personalized story for your child with AI',
+        subtitle: 'Create a personalized story for your child with AI — bedtime, adventure, or educational',
         childName: 'Child\'s Name',
         childNamePlaceholder: 'Enter your child\'s name',
         childAge: 'Child\'s Age',
@@ -505,6 +518,11 @@ export const translations = {
         downloadPdf: 'Download PDF',
         storyResult: 'Your Custom Story',
         errorGenerate: 'Error generating story. Please try again.',
+        storyType: 'Story Type',
+        adventureStory: 'Adventure Story',
+        bedtimeStory: 'Bedtime Story',
+        educationalStory: 'Educational Story',
+        storyHistory: 'Story History',
       },
       // Videos
       videos: {
